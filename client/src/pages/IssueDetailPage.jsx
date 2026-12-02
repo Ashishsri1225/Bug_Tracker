@@ -21,8 +21,9 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { ISSUE_STATUSES, ISSUE_PRIORITIES, ISSUE_SEVERITIES } from '../utils/constants';
 import { formatDate, formatRelativeTime, getErrorMessage } from '../utils/formatters';
+import { SERVER_ORIGIN } from '../services/api';
 
-const API_ORIGIN = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/api\/?$/, '');
+const API_ORIGIN = SERVER_ORIGIN;
 
 export function IssueDetailPage() {
   const { id } = useParams();
