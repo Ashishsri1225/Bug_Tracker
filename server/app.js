@@ -38,6 +38,15 @@ function createApp() {
 
   app.use('/uploads', express.static(path.resolve(uploadDir)));
 
+  app.get('/', (_req, res) => {
+    res.json({
+      success: true,
+      service: 'BugTrace API',
+      tagline: 'Find. Track. Fix. Ship.',
+      health: '/api/health',
+    });
+  });
+
   app.get('/api/health', (_req, res) => {
     res.json({
       success: true,
