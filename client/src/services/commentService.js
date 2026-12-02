@@ -5,6 +5,10 @@ export const commentService = {
     const { data } = await api.get(`/comments/issue/${issueId}`);
     return data;
   },
+  async add(issueId, body) {
+    const { data } = await api.post(`/comments/issue/${issueId}`, { body });
+    return data;
+  },
   async create(issueId, body) {
     const { data } = await api.post(`/comments/issue/${issueId}`, { body });
     return data;

@@ -1,6 +1,10 @@
 import api from './api';
 
 export const dashboardService = {
+  async get() {
+    const { data } = await api.get('/dashboard');
+    return data;
+  },
   async getSummary() {
     const { data } = await api.get('/dashboard');
     return data;
@@ -8,6 +12,10 @@ export const dashboardService = {
 };
 
 export const analyticsService = {
+  async get(params = {}) {
+    const { data } = await api.get('/analytics', { params });
+    return data;
+  },
   async getAnalytics(params = {}) {
     const { data } = await api.get('/analytics', { params });
     return data;
